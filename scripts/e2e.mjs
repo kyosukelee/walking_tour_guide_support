@@ -6,8 +6,11 @@ import { chromium } from 'playwright-core';
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
-await new Promise((r) => server.stdout.on('data', (d) => String(d).includes('Local') && r()));
+const server = spawn('node_modules/.bin/vite', ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
+await new Promise((resolve, reject) => {
+  server.stdout.on('data', (d) => String(d).includes('Local') && resolve());
+  server.stderr.on('data', (d) => reject(new Error('preview server: ' + d)));
+});
 
 mkdirSync('screenshots', { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });

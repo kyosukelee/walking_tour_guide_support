@@ -67,8 +67,18 @@ self.addEventListener('fetch', (event) => {
   };
 }
 
-export default defineConfig({
+/** 公開デモ(npm run build:demo)は検索エンジンに出さない */
+function noindexInDemo(mode: string): Plugin {
+  return {
+    name: 'tour-guide-support-noindex',
+    transformIndexHtml: (html) =>
+      mode === 'demo' ? html.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />') : html,
+  };
+}
+
+export default defineConfig(({ mode }) => ({
   // GitHub Pages のサブパスや別ドメインでもそのまま動くよう相対パスにする
   base: './',
-  plugins: [react(), serviceWorker()],
-});
+  plugins: [react(), serviceWorker(), noindexInDemo(mode)],
+  build: { outDir: mode === 'demo' ? 'dist-demo' : 'dist' },
+}));

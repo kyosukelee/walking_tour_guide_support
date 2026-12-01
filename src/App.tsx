@@ -1,5 +1,6 @@
 import { applyUpdate } from './adapters/pwa/serviceWorker';
 import { useApp } from './app/context';
+import { useThemeSchedule } from './app/theme';
 import { usePage } from './app/router';
 import { Home } from './screens/Home';
 import { RouteEdit } from './screens/RouteEdit';
@@ -8,8 +9,9 @@ import { SpotEdit } from './screens/SpotEdit';
 
 export default function App() {
   const page = usePage();
-  const { t } = useApp();
+  const { t, settings } = useApp();
   const sw = useSwState();
+  useThemeSchedule(settings);
   return (
     <>
       {page.name === 'home' && <Home />}

@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { getSwState, subscribeSw, applyUpdate, type SwState } from '../adapters/pwa/serviceWorker';
 import { useApp } from '../app/context';
 import { Header } from '../components/Header';
-import { LANG_LABEL } from '../core/i18n';
+import { LANG_LABEL, type MessageKey } from '../core/i18n';
+import { LocationError } from '../adapters/pwa/browserLocation';
+import { DEFAULT_SUN_LOCATION, sunDay } from '../core/sun';
 import { parseBackup } from '../core/repo';
-import { LANGS, type Lang } from '../core/types';
+import { LANGS, THEME_MODES, type Lang, type ThemeMode } from '../core/types';
 
 const APP_VERSION = '0.1.0';
 
@@ -90,9 +92,11 @@ export function SettingsScreen() {
           <div className="field">
             <label htmlFor="guide-lang">{t('guideLanguage')}</label>
             {langSelect(settings.guideLang, (guideLang) => updateSettings({ guideLang }), 'guide-lang')}
-            <div className="field-hint muted">{t('guideLanguageHelp')}</div>
+            <p className="help field-help">{t('guideLanguageHelp')}</p>
           </div>
         </section>
+
+        <ThemeSection />
 
         <section className="panel">
           <h2>{t('storage')}</h2>
@@ -148,5 +152,84 @@ export function SettingsScreen() {
         </section>
       </main>
     </>
+  );
+}
+
+const THEME_LABEL: Record<ThemeMode, MessageKey> = {
+  sun: 'themeSun',
+  system: 'themeSystem',
+  light: 'themeLight',
+  dark: 'themeDark',
+};
+
+function ThemeSection() {
+  const { t, settings, updateSettings, location } = useApp();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const where = settings.sunLocation ?? DEFAULT_SUN_LOCATION;
+  const today = sunDay(new Date(), where);
+  const fmt = new Intl.DateTimeFormat(settings.uiLang, { hour: 'numeric', minute: '2-digit' });
+  // 暦(国立天文台)と同じく、分は四捨五入で出す
+  const time = { format: (d: Date) => fmt.format(new Date(d.getTime() + 30_000)) };
+  const date = new Intl.DateTimeFormat(settings.uiLang, { dateStyle: 'medium' });
+
+  const useHere = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      // 日の出・日の入りの計算には大まかな位置で足りる
+      const p = await location.locate({ goodEnoughM: 1000, timeoutMs: 10000 });
+      await updateSettings({
+        sunLocation: { lat: p.lat, lng: p.lng, measuredAt: new Date().toISOString() },
+      });
+    } catch (e) {
+      const code = e instanceof LocationError ? e.code : 'failed';
+      setError(t(code === 'denied' ? 'locationDenied' : code === 'unavailable' ? 'locationUnavailable' : 'locationTimeout'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="panel">
+      <div className="field">
+        <label htmlFor="theme">{t('theme')}</label>
+        <select
+          id="theme"
+          value={settings.theme}
+          onChange={(e) => updateSettings({ theme: e.target.value as ThemeMode })}
+        >
+          {THEME_MODES.map((m) => (
+            <option key={m} value={m}>{t(THEME_LABEL[m])}</option>
+          ))}
+        </select>
+      </div>
+      {settings.theme === 'sun' && (
+        <>
+          <p className="help">{t('themeHelp')}</p>
+          <p className="sun-times" data-testid="sun-times">
+            {today.kind === 'normal'
+              ? t('sunToday', { rise: time.format(today.sunrise), set: time.format(today.sunset) })
+              : t(today.kind === 'polar-day' ? 'sunPolarDay' : 'sunPolarNight')}
+          </p>
+          <p className="small muted">
+            {settings.sunLocation
+              ? t('sunBasisDevice', { date: date.format(new Date(settings.sunLocation.measuredAt)) })
+              : t('sunBasisDefault')}
+          </p>
+          <div className="row wrap">
+            <button type="button" className="btn" onClick={useHere} disabled={busy}>
+              {busy ? t('locatingStart') : t('sunUseHere')}
+            </button>
+            {settings.sunLocation && (
+              <button type="button" className="btn ghost" onClick={() => updateSettings({ sunLocation: null })}>
+                {t('sunUseDefault')}
+              </button>
+            )}
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+        </>
+      )}
+    </section>
   );
 }

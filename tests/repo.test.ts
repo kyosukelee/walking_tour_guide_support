@@ -260,3 +260,18 @@ describe('同梱のサンプルルート', () => {
     expect(kinds).not.toContain('no-name');
   });
 });
+
+describe('公開デモの見本', () => {
+  it('samples/demo-route.json をそのまま読み込め、ネタと通知点が入っている', async () => {
+    const { readFileSync } = await import('node:fs');
+    const data = JSON.parse(readFileSync('samples/demo-route.json', 'utf8'));
+    expect(await repo.importAll(data)).toEqual({ routes: 1 });
+    const [{ route, spotCount, turnCount }] = await repo.listRoutes();
+    expect([spotCount, turnCount]).toEqual([6, 1]);
+    const seq = await repo.getSequence(route.id);
+    expect(seq.map((x) => x.kind)).toEqual(['spot', 'turn', 'spot', 'spot', 'spot', 'spot', 'spot']);
+    expect(seq.map((x) => x.item.order)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    const counts = await repo.talkCounts(route.id);
+    expect(counts[seq[0].item.id]).toEqual({ ja: 3, en: 3, ko: 3 });
+  });
+});

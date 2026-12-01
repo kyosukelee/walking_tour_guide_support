@@ -53,6 +53,7 @@ export function Home() {
             {t('newRoute')}
           </button>
           <p className="note">{t('offlineNote')}</p>
+          {import.meta.env.VITE_DEMO === '1' && <p className="note demo-note">{t('demoNote')}</p>}
         </main>
       )}
     </>

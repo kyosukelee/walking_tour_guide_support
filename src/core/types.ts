@@ -106,12 +106,28 @@ export interface VoiceSetting {
   rate: number;
 }
 
+/**
+ * 画面の明るさ。
+ * sun: 日の入りで暗い表示、日の出で明るい表示に切り替える / system: 端末の設定に合わせる
+ */
+export type ThemeMode = 'sun' | 'system' | 'light' | 'dark';
+export const THEME_MODES: readonly ThemeMode[] = ['sun', 'system', 'light', 'dark'];
+
+/** 日の出・日の入りの計算に使う場所。null なら広島市 */
+export interface SunLocation {
+  lat: number;
+  lng: number;
+  measuredAt: string;
+}
+
 /** 端末ごとの設定。1件だけ持つ */
 export interface Settings {
   id: 'device';
   uiLang: Lang;
   guideLang: Lang;
   voices: Record<Lang, VoiceSetting>;
+  theme: ThemeMode;
+  sunLocation: SunLocation | null;
 }
 
 export interface TableMap {

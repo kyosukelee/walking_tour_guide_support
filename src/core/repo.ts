@@ -74,6 +74,8 @@ export function defaultSettings(uiLang: Lang): Settings {
       en: { voiceURI: null, rate: 1 },
       ko: { voiceURI: null, rate: 1 },
     },
+    theme: 'sun',
+    sunLocation: null,
   };
 }
 
@@ -431,7 +433,10 @@ export class Repo {
   // ---------- 設定 ----------
 
   async getSettings(fallbackLang: Lang): Promise<Settings> {
-    return (await this.s.get('settings', 'device')) ?? defaultSettings(fallbackLang);
+    const base = defaultSettings(fallbackLang);
+    const stored = await this.s.get('settings', 'device');
+    // 項目が増える前に保存した設定にも、新しい項目の初期値を足す
+    return stored ? { ...base, ...stored, voices: { ...base.voices, ...stored.voices } } : base;
   }
 
   saveSettings(settings: Settings): Promise<void> {

@@ -7,6 +7,7 @@ import App from './App';
 import { AppProvider } from './app/context';
 import { detectLang } from './core/i18n';
 import { Repo } from './core/repo';
+import { applyTheme, resolveTheme } from './app/theme';
 import './index.css';
 
 async function boot() {
@@ -14,8 +15,14 @@ async function boot() {
   try {
     const storage = await IndexedDbStorage.open();
     const repo = new Repo(storage);
+    if (import.meta.env.VITE_DEMO === '1') {
+      const { seedDemo } = await import('./demo');
+      await seedDemo(repo);
+    }
     const settings = await repo.getSettings(detectLang(navigator.languages ?? [navigator.language]));
     document.documentElement.lang = settings.uiLang;
+    // 描画の前に明るさを当てて、一瞬白く光るのを防ぐ
+    applyTheme(resolveTheme(settings, new Date()).theme);
     root.render(
       <StrictMode>
         <AppProvider repo={repo} location={new BrowserLocation()} initialSettings={settings}>
