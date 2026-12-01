@@ -1,6 +1,6 @@
-# tour_guide_support(第1段階: 登録と保存)
+# walking_tour_guide_support(第1段階: 登録と保存)
 
-表示名は「Tour Guide Support」。
+表示名は「Walking Tour Guide Support」。
 
 徒歩で案内する観光ガイド本人の耳に、道順・時間・話す内容を届けるアプリ。
 このリポジトリは設計書の **第1段階「登録と保存」** の実装です。

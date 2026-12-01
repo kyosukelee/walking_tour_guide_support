@@ -1,6 +1,6 @@
 {
-  "name": "Tour Guide Support",
-  "short_name": "Guide Support",
+  "name": "Walking Tour Guide Support",
+  "short_name": "Walking Guide",
   "description": "徒歩ガイドの耳に、道順・時間・話す内容を届けるアプリ",
   "lang": "ja",
   "start_url": "./",

@@ -2,7 +2,7 @@
 import type { Lang, TurnDirection } from './types';
 
 const ja = {
-  appName: 'Tour Guide Support',
+  appName: 'Walking Tour Guide Support',
   back: '戻る',
   settings: '設定',
   saving: '保存中…',
@@ -119,7 +119,7 @@ const ja = {
   exportBackup: 'ファイルに書き出す',
   importBackup: 'ファイルから読み込む',
   importDone: '{n}件のルートを読み込みました。',
-  importFailed: '読み込めませんでした。Tour Guide Support のバックアップファイルか確認してください。',
+  importFailed: '読み込めませんでした。Walking Tour Guide Support のバックアップファイルか確認してください。',
   importConfirm: '同じデータは上書きされ、それ以外は残ります。読み込みますか?',
   about: 'このアプリについて',
   version: 'バージョン {v}(第1段階: 登録と保存)',
@@ -132,7 +132,7 @@ export type MessageKey = keyof typeof ja;
 type Dict = Record<MessageKey, string>;
 
 const en: Dict = {
-  appName: 'Tour Guide Support',
+  appName: 'Walking Tour Guide Support',
   back: 'Back',
   settings: 'Settings',
   saving: 'Saving…',
@@ -249,7 +249,7 @@ const en: Dict = {
   exportBackup: 'Export to file',
   importBackup: 'Import from file',
   importDone: 'Imported {n} routes.',
-  importFailed: 'Could not import. Make sure it is a Tour Guide Support backup file.',
+  importFailed: 'Could not import. Make sure it is a Walking Tour Guide Support backup file.',
   importConfirm: 'Matching data will be overwritten; everything else stays. Import?',
   about: 'About',
   version: 'Version {v} (Stage 1: register and store)',
@@ -259,7 +259,7 @@ const en: Dict = {
 };
 
 const ko: Dict = {
-  appName: 'Tour Guide Support',
+  appName: 'Walking Tour Guide Support',
   back: '뒤로',
   settings: '설정',
   saving: '저장 중…',
@@ -376,7 +376,7 @@ const ko: Dict = {
   exportBackup: '파일로 내보내기',
   importBackup: '파일에서 불러오기',
   importDone: '루트 {n}개를 불러왔습니다.',
-  importFailed: '불러오지 못했습니다. Tour Guide Support 백업 파일인지 확인하세요.',
+  importFailed: '불러오지 못했습니다. Walking Tour Guide Support 백업 파일인지 확인하세요.',
   importConfirm: '같은 데이터는 덮어쓰고 나머지는 그대로 둡니다. 불러올까요?',
   about: '앱 정보',
   version: '버전 {v} (1단계: 등록과 저장)',

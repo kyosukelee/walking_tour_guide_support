@@ -8,7 +8,7 @@ import { defineConfig, type Plugin } from 'vite';
  */
 function serviceWorker(): Plugin {
   return {
-    name: 'tour-guide-support-sw',
+    name: 'walking-tour-guide-support-sw',
     apply: 'build',
     generateBundle(_options, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
@@ -16,7 +16,7 @@ function serviceWorker(): Plugin {
       const precache = ['./', ...[...files, ...extra].map((f) => `./${f}`)];
       const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 12);
       const source = `// ビルド時に自動生成。手で編集しない
-const CACHE = 'tour-guide-support-${version}';
+const CACHE = 'walking-tour-guide-support-${version}';
 const PRECACHE = ${JSON.stringify(precache)};
 
 self.addEventListener('install', (event) => {
@@ -30,7 +30,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tour-guide-support-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('walking-tour-guide-support-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -70,7 +70,7 @@ self.addEventListener('fetch', (event) => {
 /** 公開デモ(npm run build:demo)は検索エンジンに出さない */
 function noindexInDemo(mode: string): Plugin {
   return {
-    name: 'tour-guide-support-noindex',
+    name: 'walking-tour-guide-support-noindex',
     transformIndexHtml: (html) =>
       mode === 'demo' ? html.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />') : html,
   };

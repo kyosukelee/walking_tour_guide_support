@@ -1,7 +1,7 @@
 // 公開デモ用: 初めて開いたときだけ見本のルートを入れる(npm run build:demo のときだけ含まれる)
 import type { Repo } from './core/repo';
 
-const SEEDED_KEY = 'tour-guide-support:demo-seeded';
+const SEEDED_KEY = 'walking-tour-guide-support:demo-seeded';
 
 export async function seedDemo(repo: Repo): Promise<void> {
   try {

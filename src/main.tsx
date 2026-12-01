@@ -34,7 +34,7 @@ async function boot() {
     console.error(e);
     root.render(
       <main className="page">
-        <h1>Tour Guide Support</h1>
+        <h1>Walking Tour Guide Support</h1>
         <p className="error">
           この端末のブラウザでは保存領域(IndexedDB)を開けませんでした。プライベートブラウズを解除するか、別のブラウザで開いてください。
         </p>

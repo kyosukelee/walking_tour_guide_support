@@ -52,7 +52,7 @@ export function SettingsScreen() {
     const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `tour-guide-support-backup-${stamp}.json`;
+    a.download = `walking-tour-guide-support-backup-${stamp}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

@@ -183,16 +183,16 @@ describe('設定とバックアップ', () => {
     expect(await other.listRoutes()).toHaveLength(1);
   });
 
-  it('仮称(guide-navi)時代のバックアップも読み込める', async () => {
-    const data = { app: 'guide-navi', version: 1, exportedAt: '', tables: { routes: [], spots: [], talks: [], turns: [], tours: [], tour_logs: [] } };
+  it.each(['guide-navi', 'tour-guide-support', 'walking-guide-support'])('以前の名前(%s)のバックアップも読み込める', async (app) => {
+    const data = { app, version: 1, exportedAt: '', tables: { routes: [], spots: [], talks: [], turns: [], tours: [], tour_logs: [] } };
     expect(await repo.importAll(data)).toEqual({ routes: 0 });
   });
 
   it('壊れたファイルや別アプリのファイルは読み込まない', async () => {
     expect(() => parseBackup({ app: 'other' })).toThrow(BackupFormatError);
-    expect(() => parseBackup({ app: 'tour-guide-support', version: 99, tables: {} })).toThrow(BackupFormatError);
+    expect(() => parseBackup({ app: 'walking-tour-guide-support', version: 99, tables: {} })).toThrow(BackupFormatError);
     expect(() =>
-      parseBackup({ app: 'tour-guide-support', version: 1, tables: { spots: [{ id: 'x', routeId: 1 }] } }),
+      parseBackup({ app: 'walking-tour-guide-support', version: 1, tables: { spots: [{ id: 'x', routeId: 1 }] } }),
     ).toThrow(BackupFormatError);
     const backup = await repo.exportAll();
     backup.tables.talks.push({ id: 'bad', spotId: 's', lang: 'fr' as never, order: 0, point: '', memo: '' });

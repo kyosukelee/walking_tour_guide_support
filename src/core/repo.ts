@@ -22,9 +22,9 @@ export const DEFAULT_PLANNED_MINUTES = 120;
 /** 要点1行の目安(設計書: 1行20〜30字) */
 export const POINT_SOFT_LIMIT: Record<Lang, number> = { ja: 30, en: 70, ko: 35 };
 
-export const BACKUP_APP = 'tour-guide-support';
-/** 名前が決まる前(仮称ガイドナビ)のバックアップも読み込めるようにする */
-const LEGACY_BACKUP_APPS: readonly string[] = ['guide-navi'];
+export const BACKUP_APP = 'walking-tour-guide-support';
+/** 以前の名前(仮称ガイドナビ、Tour Guide Support、Walking Guide Support)のバックアップも読み込めるようにする */
+const LEGACY_BACKUP_APPS: readonly string[] = ['guide-navi', 'tour-guide-support', 'walking-guide-support'];
 export const BACKUP_VERSION = 1;
 
 /** バックアップに入れるテーブル。settings は端末ごとの設定なので入れない */
@@ -573,7 +573,7 @@ const validators: { [K in ContentTable]: (r: Record<string, unknown>) => boolean
 
 export function parseBackup(data: unknown): Backup {
   if (!isObj(data) || (data.app !== BACKUP_APP && !LEGACY_BACKUP_APPS.includes(String(data.app)))) {
-    throw new BackupFormatError('not-tour-guide-support');
+    throw new BackupFormatError('not-walking-tour-guide-support');
   }
   if (!isNum(data.version) || data.version > BACKUP_VERSION) {
     throw new BackupFormatError('unsupported-version');

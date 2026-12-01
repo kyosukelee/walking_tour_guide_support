@@ -2,7 +2,7 @@
 import type { IndexQuery, Storage, WriteOp } from '../../core/ports';
 import { TABLES, type TableMap, type TableName } from '../../core/types';
 
-export const DB_NAME = 'tour-guide-support';
+export const DB_NAME = 'walking-tour-guide-support';
 export const DB_VERSION = 1;
 
 /** テーブルごとの検索用インデックス(外部キー) */
