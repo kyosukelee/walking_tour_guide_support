@@ -1,1 +1,0 @@
-import{t as e}from"./index-BzTN4bOY.js";var t=`tour-guide-support:demo-seeded`;async function n(n){try{if(localStorage.getItem(t))return;if((await n.listRoutes()).length===0){let{default:t}=await e(async()=>{let{default:e}=await import(`./demo-route-5Zgv5y0C.js`);return{default:e}},[],import.meta.url);await n.importAll(t)}localStorage.setItem(t,`1`)}catch{}}export{n as seedDemo};
