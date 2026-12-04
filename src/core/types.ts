@@ -128,6 +128,10 @@ export interface Settings {
   voices: Record<Lang, VoiceSetting>;
   theme: ThemeMode;
   sunLocation: SunLocation | null;
+  /** イヤホンを片耳だけで使う(左右どちらのトリプルタップも「繰り返す」) */
+  oneEar: boolean;
+  /** 到着したら要点も続けて読む(既定はボタンを押したときだけ) */
+  autoReadPoints: boolean;
 }
 
 export interface TableMap {

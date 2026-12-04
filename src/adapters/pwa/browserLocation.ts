@@ -1,5 +1,11 @@
 // 位置情報の PWA 実装(Geolocation API)。Expo 版では expo-location で置き換える。
-import type { LocateOptions, LocationProvider, Position } from '../../core/ports';
+import type {
+  LocateOptions,
+  LocationProvider,
+  LocationWatcher,
+  Position,
+  WatchErrorCode,
+} from '../../core/ports';
 
 export class LocationError extends Error {
   readonly code: 'unavailable' | 'denied' | 'timeout' | 'failed';
@@ -10,7 +16,7 @@ export class LocationError extends Error {
   }
 }
 
-export class BrowserLocation implements LocationProvider {
+export class BrowserLocation implements LocationProvider, LocationWatcher {
   isAvailable(): boolean {
     return typeof navigator !== 'undefined' && 'geolocation' in navigator;
   }
@@ -52,5 +58,21 @@ export class BrowserLocation implements LocationProvider {
         finish(() => (best ? resolve(best) : reject(new LocationError('timeout'))));
       }, timeoutMs);
     });
+  }
+
+  /** ツアー中の監視(画面を点けている間だけ届く) */
+  watch(onPosition: (p: Position) => void, onError: (code: WatchErrorCode) => void): () => void {
+    if (!this.isAvailable()) {
+      onError('unavailable');
+      return () => {};
+    }
+    const id = navigator.geolocation.watchPosition(
+      (pos) =>
+        onPosition({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracyM: pos.coords.accuracy }),
+      (err) =>
+        onError(err.code === err.PERMISSION_DENIED ? 'denied' : err.code === err.TIMEOUT ? 'timeout' : 'failed'),
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
+    );
+    return () => navigator.geolocation.clearWatch(id);
   }
 }

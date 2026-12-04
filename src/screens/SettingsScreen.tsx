@@ -5,10 +5,12 @@ import { Header } from '../components/Header';
 import { LANG_LABEL, type MessageKey } from '../core/i18n';
 import { LocationError } from '../adapters/pwa/browserLocation';
 import { DEFAULT_SUN_LOCATION, sunDay } from '../core/sun';
+import { loadVoices, voicesFor, WebSpeech } from '../adapters/pwa/webSpeech';
+import { startPhrase } from '../core/phrases';
 import { parseBackup } from '../core/repo';
-import { LANGS, THEME_MODES, type Lang, type ThemeMode } from '../core/types';
+import { LANGS, THEME_MODES, type Lang, type Settings, type ThemeMode } from '../core/types';
 
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.2.0';
 
 function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
@@ -97,6 +99,8 @@ export function SettingsScreen() {
         </section>
 
         <ThemeSection />
+
+        <SpeechSection />
 
         <section className="panel">
           <h2>{t('storage')}</h2>
@@ -230,6 +234,83 @@ function ThemeSection() {
           {error && <p className="error" role="alert">{error}</p>}
         </>
       )}
+    </section>
+  );
+}
+
+function SpeechSection() {
+  const { t, settings, updateSettings } = useApp();
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[] | null>(null);
+  const speech = useRef<WebSpeech | null>(null);
+
+  useEffect(() => {
+    void loadVoices().then(setVoices);
+    return () => speech.current?.cancel();
+  }, []);
+
+  if (!WebSpeech.isAvailable()) {
+    return (
+      <section className="panel">
+        <h2>{t('speechSection')}</h2>
+        <p className="muted">{t('noSpeech')}</p>
+      </section>
+    );
+  }
+
+  const setVoice = (lang: Lang, patch: Partial<Settings['voices'][Lang]>) =>
+    updateSettings({ voices: { ...settings.voices, [lang]: { ...settings.voices[lang], ...patch } } });
+
+  const test = (lang: Lang) => {
+    // 最新の設定で読むよう、毎回作り直す
+    speech.current?.cancel();
+    speech.current = new WebSpeech((l) => settings.voices[l]);
+    void speech.current.speak(startPhrase(lang), lang);
+  };
+
+  return (
+    <section className="panel">
+      <h2>{t('speechSection')}</h2>
+      {LANGS.map((lang) => {
+        const list = voices ? voicesFor(voices, lang) : [];
+        const v = settings.voices[lang];
+        return (
+          <fieldset key={lang} className="field voice-row">
+            <legend>{t(LANG_LABEL[lang])}</legend>
+            {voices && list.length === 0 ? (
+              <p className="warn-box">{t('voiceMissing', { lang: t(LANG_LABEL[lang]) })}</p>
+            ) : (
+              <div className="field">
+                <label htmlFor={`voice-${lang}`}>{t('voice')}</label>
+                <select
+                  id={`voice-${lang}`}
+                  value={v.voiceURI ?? ''}
+                  onChange={(e) => setVoice(lang, { voiceURI: e.target.value || null })}
+                >
+                  <option value="">{t('voiceDefault')}</option>
+                  {list.map((x) => (
+                    <option key={x.voiceURI} value={x.voiceURI}>{x.name}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <div className="field">
+              <label htmlFor={`rate-${lang}`}>
+                {t('speechRate')}: {v.rate.toFixed(1)}
+              </label>
+              <input
+                id={`rate-${lang}`}
+                type="range"
+                min={0.6}
+                max={1.6}
+                step={0.1}
+                value={v.rate}
+                onChange={(e) => setVoice(lang, { rate: Number(e.target.value) })}
+              />
+            </div>
+            <button type="button" className="btn small" onClick={() => test(lang)}>{t('testListen')}</button>
+          </fieldset>
+        );
+      })}
     </section>
   );
 }

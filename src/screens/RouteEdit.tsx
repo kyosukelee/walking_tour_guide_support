@@ -89,6 +89,10 @@ export function RouteEdit(props: { id: string }) {
     <>
       <Header title={pickName(route.name, settings.uiLang) || t('untitledRoute')} backHref="#/" />
       <main className="page">
+        <a className="btn primary block start-tour" href={href({ name: 'tour', id: route.id })}>
+          {t('startTour')}
+        </a>
+
         <section className="panel">
           <h2>{t('routeBasics')}</h2>
           <LocalizedFields

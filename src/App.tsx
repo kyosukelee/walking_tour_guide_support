@@ -6,6 +6,7 @@ import { Home } from './screens/Home';
 import { RouteEdit } from './screens/RouteEdit';
 import { SettingsScreen, useSwState } from './screens/SettingsScreen';
 import { SpotEdit } from './screens/SpotEdit';
+import { TourScreen } from './screens/TourScreen';
 
 export default function App() {
   const page = usePage();
@@ -17,6 +18,7 @@ export default function App() {
       {page.name === 'home' && <Home />}
       {page.name === 'route' && <RouteEdit key={page.id} id={page.id} />}
       {page.name === 'spot' && <SpotEdit key={page.id} id={page.id} />}
+      {page.name === 'tour' && <TourScreen key={page.id} routeId={page.id} />}
       {page.name === 'settings' && <SettingsScreen />}
       {sw.updateReady && (
         <div className="update-bar" role="status">

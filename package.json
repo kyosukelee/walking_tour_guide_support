@@ -1,14 +1,14 @@
 {
   "name": "walking_tour_guide_support",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "npm run build && node scripts/e2e.mjs && node scripts/e2e-theme.mjs",
+    "e2e": "npm run build && node scripts/e2e.mjs && node scripts/e2e-theme.mjs && node scripts/e2e-tour.mjs",
     "icons": "node scripts/make-icons.mjs",
     "lint": "oxlint",
     "build:demo": "tsc -b && vite build --mode demo"

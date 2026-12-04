@@ -639,3 +639,181 @@ input[aria-invalid='true'] {
 .field-help {
   margin: 0.35rem 0 0;
 }
+
+/* ---------- ツアー ---------- */
+.start-tour {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+.btn.big {
+  min-height: 56px;
+  font-size: 1.1rem;
+}
+.warn-box {
+  background: var(--warn-soft);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0;
+  font-size: 0.92rem;
+}
+.toggle {
+  margin-bottom: 0.9rem;
+}
+.toggle label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.toggle input {
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--accent);
+}
+.toggle .help {
+  margin: 0 0 0 1.9rem;
+}
+
+/* ツアー中は、明るさの設定にかかわらず黒地(有機ELの画面で電池を減らしにくくする) */
+.tour-running {
+  --t-bg: #000;
+  --t-ink: #f2ebe6;
+  --t-muted: #a89c93;
+  --t-line: #2b2420;
+  --t-accent: #f08a4b;
+  min-height: 100dvh;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.tour-running .warn-box {
+  background: #3a2c15;
+  color: var(--t-ink);
+}
+.tour-top {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--t-line);
+}
+.tour-title {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tour-running .badge {
+  background: #2b2420;
+  color: var(--t-accent);
+}
+.tour-main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.2rem 1rem;
+  border: 1px solid var(--t-line);
+  border-radius: 14px;
+  margin-bottom: 0.8rem;
+}
+.tour-label {
+  font-size: 0.8rem;
+  color: var(--t-muted);
+}
+.tour-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tour-sub {
+  font-size: 1.05rem;
+  color: var(--t-accent);
+  font-variant-numeric: tabular-nums;
+}
+.tour-last {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 3.2rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.tour-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.tbtn {
+  min-height: 72px;
+  border-radius: 14px;
+  border: 1px solid var(--t-line);
+  background: #15110f;
+  color: var(--t-ink);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tbtn.main {
+  grid-column: 1 / -1;
+  min-height: 96px;
+  background: var(--t-accent);
+  border-color: var(--t-accent);
+  color: #1c120c;
+  font-size: 1.25rem;
+}
+.tbtn.on {
+  border-color: var(--t-accent);
+  color: var(--t-accent);
+}
+.tour-help {
+  font-size: 0.8rem;
+  color: var(--t-muted);
+  margin: 0.8rem 0 1rem;
+}
+.tour-running .btn {
+  background: transparent;
+  color: var(--t-ink);
+  border-color: var(--t-line);
+}
+.tour-running .btn.danger {
+  color: #ff8a80;
+}
+.dim-overlay {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: #000;
+  color: #3a332e;
+  font: inherit;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2rem;
+  cursor: pointer;
+}
+
+.voice-row {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.voice-row legend {
+  font-weight: 700;
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: var(--tap);
+}

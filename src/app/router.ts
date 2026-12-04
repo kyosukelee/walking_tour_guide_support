@@ -4,12 +4,14 @@ export type Page =
   | { name: 'home' }
   | { name: 'route'; id: string }
   | { name: 'spot'; id: string }
+  | { name: 'tour'; id: string }
   | { name: 'settings' };
 
 export function parseHash(hash: string): Page {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (parts[0] === 'route' && parts[1]) return { name: 'route', id: parts[1] };
   if (parts[0] === 'spot' && parts[1]) return { name: 'spot', id: parts[1] };
+  if (parts[0] === 'tour' && parts[1]) return { name: 'tour', id: parts[1] };
   if (parts[0] === 'settings') return { name: 'settings' };
   return { name: 'home' };
 }

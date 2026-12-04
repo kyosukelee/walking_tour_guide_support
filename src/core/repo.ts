@@ -76,6 +76,8 @@ export function defaultSettings(uiLang: Lang): Settings {
     },
     theme: 'sun',
     sunLocation: null,
+    oneEar: false,
+    autoReadPoints: false,
   };
 }
 

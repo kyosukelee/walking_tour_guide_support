@@ -43,3 +43,11 @@ export interface LocationProvider {
   /** 一定時間測って、いちばん誤差の小さい値を返す */
   locate(options: LocateOptions): Promise<Position>;
 }
+
+export type WatchErrorCode = 'denied' | 'unavailable' | 'timeout' | 'failed';
+
+/** ツアー中の位置の監視。PWA は watchPosition、Expo 版は expo-location(画面オフにも対応) */
+export interface LocationWatcher {
+  /** 監視を始め、止める関数を返す */
+  watch(onPosition: (p: Position) => void, onError: (code: WatchErrorCode) => void): () => void;
+}

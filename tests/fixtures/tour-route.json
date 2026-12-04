@@ -1,0 +1,115 @@
+{
+  "app": "walking-tour-guide-support",
+  "version": 1,
+  "exportedAt": "2026-12-04T00:00:00.000Z",
+  "tables": {
+    "routes": [
+      {
+        "id": "r-test",
+        "name": {
+          "ja": "試験ルート",
+          "en": "Test route",
+          "ko": "시험 루트"
+        },
+        "plannedMinutes": 30,
+        "createdAt": "2026-12-04T00:00:00.000Z",
+        "updatedAt": "2026-12-04T00:00:00.000Z"
+      }
+    ],
+    "spots": [
+      {
+        "id": "s-a",
+        "routeId": "r-test",
+        "order": 0,
+        "name": {
+          "ja": "地点A",
+          "en": "Stop A",
+          "ko": "지점 A"
+        },
+        "lat": 34.4,
+        "lng": 132.46,
+        "accuracyM": null,
+        "notifyDistanceM": 50,
+        "stayMinutes": 5
+      },
+      {
+        "id": "s-b",
+        "routeId": "r-test",
+        "order": 2,
+        "name": {
+          "ja": "地点B",
+          "en": "Stop B",
+          "ko": "지점 B"
+        },
+        "lat": 34.403597,
+        "lng": 132.46,
+        "accuracyM": null,
+        "notifyDistanceM": 40,
+        "stayMinutes": 5
+      },
+      {
+        "id": "s-c",
+        "routeId": "r-test",
+        "order": 3,
+        "name": {
+          "ja": "地点C",
+          "en": "Stop C",
+          "ko": "지점 C"
+        },
+        "lat": null,
+        "lng": null,
+        "accuracyM": null,
+        "notifyDistanceM": 50,
+        "stayMinutes": 5
+      }
+    ],
+    "turns": [
+      {
+        "id": "t-1",
+        "routeId": "r-test",
+        "order": 1,
+        "lat": 34.401799,
+        "lng": 132.46,
+        "accuracyM": null,
+        "direction": "left",
+        "landmark": "橋の手前"
+      }
+    ],
+    "talks": [
+      {
+        "id": "k1",
+        "spotId": "s-a",
+        "lang": "ja",
+        "order": 0,
+        "point": "Aの要点その1",
+        "memo": ""
+      },
+      {
+        "id": "k2",
+        "spotId": "s-a",
+        "lang": "ja",
+        "order": 1,
+        "point": "Aの要点その2",
+        "memo": ""
+      },
+      {
+        "id": "k3",
+        "spotId": "s-b",
+        "lang": "ja",
+        "order": 0,
+        "point": "Bの要点",
+        "memo": ""
+      },
+      {
+        "id": "k4",
+        "spotId": "s-b",
+        "lang": "en",
+        "order": 0,
+        "point": "B point in English",
+        "memo": ""
+      }
+    ],
+    "tours": [],
+    "tour_logs": []
+  }
+}
